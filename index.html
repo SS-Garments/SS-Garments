@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S S Garments Manufacturing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           CSS VARIABLES & RESET
+           ========================================== */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e67e22;
+            --text-dark: #333333;
+            --text-light: #777777;
+            --bg-light: #f9f9f9;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==========================================
+           HEADER & NAVIGATION
+           ========================================== */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px; /* Adjust based on your logo */
+            width: 50px;
+            object-fit: contain;
+            /* PLACEHOLDER LOGO BELOW - REPLACE IN CODEPEN */
+            background-color: #eee;
+            border-radius: 5px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+        }
+
+        /* ==========================================
+           HERO SECTION
+           ========================================== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://i.postimg.cc/fbCstX1J/Screenshot-1.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .btn:hover {
+            background-color: #d68910;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        /* ==========================================
+           ABOUT SECTION
+           ========================================== */
+        .about {
+            padding: 100px 0;
+            background-color: var(--bg-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text .est {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .owners-img {
+            position: relative;
+        }
+
+        .owners-img img {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            /* OWNER IMAGE PLACEHOLDER - UPDATE POSTIMG LINK HERE */
+            background-color: #ddd; 
+        }
+
+        .owners-caption {
+            position: absolute;
+            bottom: -20px;
+            left: 50px;
+            background: var(--white);
+            padding: 15px 30px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .owners-caption h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        /* ==========================================
+           PRODUCTS SECTION
+           ========================================== */
+        .products {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            height: 300px;
+            width: 100%;
+            background-color: #eee;
+            /* PRODUCT IMAGE PLACEHOLDERS */
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================
+           FACILITY / ADDRESS SECTION
+           ========================================== */
+        .facility {
+            padding: 80px 0;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .facility h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .facility p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+
+        .address-box {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* ==========================================
+           INQUIRY / CONTACT SECTION
+           ========================================== */
+        .contact {
+            padding: 100px 0;
+            background: var(--bg-light);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-info {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 50px;
+        }
+
+        .contact-info h3 {
+            color: var(--white);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .info-item {
+            display: flex;
+            margin-bottom: 25px;
+        }
+
+        .info-item div {
+            margin-left: 15px;
+        }
+
+        .info-item h4 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .contact-form {
+            padding: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(230, 126, 34, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            height: 150px;
+        }
+
+        /* Fake Success Message Box */
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 500;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        footer {
+            background-color: #1a252f;
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN (MEDIA QUERIES)
+           ========================================== */
+        @media (max-width: 992px) {
+            .about-content, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                padding: 30px 0;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+                transition: 0.3s;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero h1 { font-size: 2.5rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="https://i.postimg.cc/5tV9Ff0P/Screenshot-12.png" id="brand-logo">
+                    <h1>S S Garments</h1>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#facility">Facility</a></li>
+                    <li><a href="#contact">Inquiry</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobile-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Excellence in Garment Manufacturing</h1>
+            <p>Delivering high-quality apparel from the heart of Kolkata since 2010. We specialize in precision, durability, and style.</p>
+            <a href="#products" class="btn">View Our Collection</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <span class="est">Established:2010</span>
+                    <p>Founded by Satish and Savitri, S S Garments Manufacturing has grown from a humble beginning into a premier garment production house. We believe in weaving quality into every thread.</p>
+                    <p>Our commitment to excellence and customer satisfaction has made us a trusted name in the industry. We blend traditional craftsmanship with modern manufacturing techniques to bring you the best in apparel.</p>
+                    <a href="#contact" class="btn">Contact Us</a>
+                </div>
+                <div class="owners-img">
+                    <img src="https://i.postimg.cc/mkvWfS1p/photo-2026-03-08-13-12-23.jpg" alt="Satish and Savitri">
+                    <div class="owners-caption">
+                        <h4>Satish & Savitri</h4>
+                        <p>Founders & Owners</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Premium Products</h2>
+                <p>Browse through our extensive catalog of manufactured garments. Built for style, designed for comfort.</p>
+            </div>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/8b/1f/f9/8b1ff948a5c393d57a9b924fdce37cb7.jpg" alt="Product 1" class="product-img">
+                    <div class="product-info">
+                        <h3>Men's Casual Wear</h3>
+                        <p>Premium cotton blend shirts.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/36/cb/a3/36cba324b66f5ce1dd03d64b1653b216.jpg" alt="Product 2" class="product-img">
+                    <div class="product-info">
+                        <h3>Women's Tops</h3>
+                        <p>Elegant and comfortable designs.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/80/a8/0c/80a80c265f6e030ba52091cf79038672.jpg" alt="Product 3" class="product-img">
+                    <div class="product-info">
+                        <h3>Winter Collection</h3>
+                        <p>High-quality warm apparel.</p>
+                    </div>
+                </div>
+                 <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/04/8f/f6/048ff696b883951537daf3942fdf0d44.jpg" alt="Product 4" class="product-img">
+                    <div class="product-info">
+                        <h3>Denim Selection</h3>
+                        <p>Durable and stylish jeans.</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </section>
+
+    <section class="facility" id="facility">
+        <div class="container">
+            <h2>Our Manufacturing Plant</h2>
+            <p>Located in the heart of West Bengal's textile hub, our facility is equipped with state-of-the-art machinery and skilled artisans ensuring flawless production from design to final stitch.</p>
+            <div class="address-box">
+                <p><strong>PARIDHAN GARMENTS PARK SDF-1</strong></p>
+                <p>Canal S Rd, Tangra, Kolkata,</p>
+                <p>West Bengal 700015</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Have an inquiry about bulk orders or custom manufacturing? Send us a message.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="info-item">
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>Contact.ssgarments@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>PARIDHAN GARMENTS PARK SDF-1<br>Canal S Rd, Tangra<br>Kolkata, West Bengal 700015</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div>
+                            <h4>Operating Hours</h4>
+                            <p>Mon - Sat: 9:00 AM - 6:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="inquiryForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Inquiry</label>
+                            <textarea id="message" class="form-control" required placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+                    </form>
+                    
+                    <div id="successMsg" class="success-message">
+                        Thank you for your inquiry! We have received your message and will reply soon.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 S S Garments Manufacturing. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 2. Smooth Scrolling for Nav Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                navLinks.classList.remove('active'); // Close mobile menu on click
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 70, // Offset for fixed header
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 3. Fake Form Submission Logic (No Backend Needed)
+        const form = document.getElementById('inquiryForm');
+        const successMsg = document.getElementById('successMsg');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevents page reload / real submission
+            
+            // Hide form and show success message
+            form.style.display = 'none';
+            successMsg.style.display = 'block';
+            
+            // Optional: reset form after a few seconds so they can submit again
+            setTimeout(() => {
+                form.reset();
+                form.style.display = 'block';
+                successMsg.style.display = 'none';
+            }, 5000); // Resets after 5 seconds
+        });
+
+        // 4. Header Scroll Effect (adds shadow when scrolling)
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
